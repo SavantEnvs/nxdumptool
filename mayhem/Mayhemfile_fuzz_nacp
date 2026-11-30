@@ -1,0 +1,13 @@
+project: savantenvs/nxdumptool
+target: fuzz_nacp
+
+cmds:
+  - cmd: /mayhem/fuzz_nacp
+    libfuzzer: true
+    timeout: 5
+    # Mayhem truncates inputs to 8192 bytes by default; the Control NCA seed is 23552 bytes.
+    max_length: 32768
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_nacp/testsuite

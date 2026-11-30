@@ -1,0 +1,13 @@
+project: savantenvs/nxdumptool
+target: fuzz_bktr
+
+cmds:
+  - cmd: /mayhem/fuzz_bktr
+    libfuzzer: true
+    timeout: 5
+    # Mayhem truncates inputs to 8192 bytes by default; the base+patch NCA seed is 14340 bytes.
+    max_length: 32768
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_bktr/testsuite

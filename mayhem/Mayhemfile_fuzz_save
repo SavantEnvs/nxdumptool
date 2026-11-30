@@ -1,0 +1,14 @@
+project: savantenvs/nxdumptool
+target: fuzz_save
+
+cmds:
+  - cmd: /mayhem/fuzz_save
+    libfuzzer: true
+    timeout: 5
+    # Mayhem truncates inputs to 8192 bytes by default. A savefile's header alone is 0x4000 bytes
+    # and the seed is a 0x20000-byte savefile, so the cap must cover the whole image.
+    max_length: 131072
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_save/testsuite

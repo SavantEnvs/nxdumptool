@@ -1,0 +1,7 @@
+; sample prod.keys layout (dummy values)
+tsec_root_key_02 = 00112233445566778899aabbccddeeff
+eticket_rsa_kek = 0123456789abcdef0123456789abcdef
+master_key_00 = 00000000000000000000000000000000
+master_key_13 = ffeeddccbbaa99887766554433221100
+header_key = 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+	master_key_14=deadbeefdeadbeefdeadbeefdeadbeef
